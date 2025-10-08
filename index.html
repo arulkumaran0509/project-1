@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>moving ball</title>
+    
+</head>
+<body>
+
+    <div id="ball" style="top: 100px;
+                left: 0px;
+                height: 70px;
+                width: 70px;
+                border-radius: 50%;
+                background-color: rgb(60, 7, 133);
+                position: absolute"
+                ></div>
+
+    <script>
+        let posX = 0;
+        let posY = 0;
+        let velocity = 50;
+        let dirX = 1;
+        let dirY = 1;
+        let ball = document.getElementById("ball");
+
+        function move() {
+            // Update position
+            posX = posX + velocity * dirX;
+            posY = posY + velocity * dirY;
+
+            // Bounce logic (X axis)
+            if (posX >= 400 || posX <= 0) {
+                dirX = dirX * -1;
+            }
+
+            // Bounce logic (Y axis)
+            if (posY >= 400 || posY <= 0) {
+                dirY = dirY * -1;
+            }
+
+            // Apply new position
+            ball.style.top= posX + "px";
+            ball.style.left= posY + "px";
+        }
+
+        setInterval(move,300);// 0.3 sec 
+    </script> 
+
+</body>
+</html>
